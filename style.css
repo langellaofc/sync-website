@@ -360,3 +360,10 @@ a { color: inherit; }
 @media (hover: hover) { .dj--static:hover .dj__inner { transform: none; } }
 .dj--static.is-flipped .dj__inner { transform: none; }
 @media (max-width: 520px) { .vs--duo { grid-template-columns: 1fr; } .vs__duo { max-width: none; } }
+
+/* iOS: eingeblendeten Play-Button bei blockiertem Autoplay ausblenden */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0; }
+.hero__video, .footer__logo, .vband__video { pointer-events: none; }

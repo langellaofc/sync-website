@@ -172,14 +172,36 @@ if (form) {
   form.querySelectorAll('[required]').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
 }
 
-// Video-Band: Video erst laden/abspielen, wenn es in Sichtweite ist (spart Daten)
-const vband = document.querySelector('.vband__video');
-if (vband) {
-  const vio = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) {
-      if (!vband.src) vband.src = vband.dataset.src;
-      if (!reduce) vband.play().catch(() => {});
-    } else vband.pause();
-  }, { rootMargin: '200px 0px' });
-  vio.observe(vband);
+// ---------------------------------------------------------------
+// Videos automatisch abspielen – auch auf iPhone/Safari.
+// Browser erlauben Autoplay nur stumm; im iPhone-Stromsparmodus wird
+// es trotzdem blockiert. Dann starten wir die Videos bei der ersten
+// Berührung / beim ersten Scrollen (kein Play-Button nötig).
+// ---------------------------------------------------------------
+const autoVideos = [...document.querySelectorAll('video[autoplay], .vband__video')];
+const prep = (v) => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.controls = false; };
+const tryPlay = (v) => {
+  prep(v);
+  if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src;
+  const p = v.play();
+  return p && p.catch ? p.catch(() => { armUnlock(); }) : Promise.resolve();
+};
+let unlockArmed = false;
+function armUnlock() {
+  if (unlockArmed) return; unlockArmed = true;
+  const unlock = () => {
+    autoVideos.forEach(v => { if (v.dataset.visible !== '0') { prep(v); v.play().catch(() => {}); } });
+    ['touchstart', 'pointerdown', 'scroll', 'keydown', 'wheel'].forEach(ev => removeEventListener(ev, unlock, true));
+  };
+  ['touchstart', 'pointerdown', 'scroll', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
 }
+// Nur sichtbare Videos laufen lassen (spart Akku), unsichtbare pausieren
+const vio = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+  v.dataset.visible = isIntersecting ? '1' : '0';
+  if (isIntersecting && !reduce) tryPlay(v); else if (!isIntersecting) v.pause();
+}), { rootMargin: '200px 0px' });
+autoVideos.forEach(v => { prep(v); vio.observe(v); });
+// Nach Tab-Wechsel / Zurückkehren in die App wieder starten
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) autoVideos.forEach(v => { if (v.dataset.visible === '1') tryPlay(v); });
+});
