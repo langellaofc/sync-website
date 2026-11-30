@@ -21,6 +21,8 @@ const DJS = {
   jubaa:    { name: 'JUBAA',               ig: '', photo: 'assets/djs/jubaa.jpg' },
   gyanni:   { name: 'GYANNI',              ig: '', photo: 'assets/djs/gyanni.jpg' },
   fabian:   { name: 'FABIAN VANBRUNSWICK', ig: '', photo: '' },
+  naughtilus: { name: 'NAUGHTILUS',        ig: '', photo: '' },
+  egmn:     { name: 'EGMN',                ig: '', photo: '' },
   noma:     { name: 'NOMA(DE)',            ig: '', photo: '', duo: true },
 };
 
@@ -36,7 +38,7 @@ const SESSIONS = [
   { id: '003', name: 'Session 003', date: '2026-11-21', venue: '749 Studio',
     lineup: [['noma'], ['gyanni', 'fabian']], sets: [], photos: [], videos: [] },
   { id: 'secret', name: 'Secret Session', date: '2026-11-14', venue: null, secret: true,
-    lineup: [], sets: [], photos: [], videos: [] },
+    lineup: [['naughtilus', 'doch'], ['langella', 'egmn'], ['soeren', 'hiasi']], sets: [], photos: [], videos: [] },
   { id: '002', name: 'Session 002', date: '2026-09-05', venue: 'Transit Rooftop',
     lineup: [['voyage', 'langella'], ['doch', 'soeren'], ['yekiza', 'jubaa']], sets: [], photos: [], videos: [] },
   {
