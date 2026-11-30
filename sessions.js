@@ -9,10 +9,19 @@ const WHATSAPP_CHANNEL = '';
 
 // DJs: Name, Instagram (optional), Foto (optional, Hochformat 4:5)
 const DJS = {
-  langella: { name: 'LANGELLA', ig: 'https://www.instagram.com/langella.wav', photo: 'assets/djs/langella.jpg' },
-  soeren:   { name: 'sœren',    ig: 'https://www.instagram.com/soerenoffiziell/', photo: 'assets/djs/soeren.jpg' },
-  hiasi:    { name: 'HIASI',    ig: '', photo: 'assets/djs/hiasi.jpg' },
-  louisgi:  { name: 'LOUIS GI', ig: '', photo: 'assets/djs/louisgi.jpg' },
+  langella: { name: 'LANGELLA',            ig: 'https://www.instagram.com/langella.wav', photo: 'assets/djs/langella.jpg' },
+  soeren:   { name: 'sœren',               ig: 'https://www.instagram.com/soerenoffiziell/', photo: 'assets/djs/soeren.jpg' },
+  hiasi:    { name: 'HIASI',               ig: '', photo: 'assets/djs/hiasi.jpg' },
+  louisg:   { name: 'LOUIS G',             ig: '', photo: 'assets/djs/louisgi.jpg' },
+  nell:     { name: 'NELL',                ig: '', photo: 'assets/djs/nell.jpg' },
+  riss:     { name: 'RISS',                ig: '', photo: 'assets/djs/riss.jpg' },
+  voyage:   { name: 'VOYAGE DE VALENTIN',  ig: '', photo: 'assets/djs/voyage.jpg' },
+  doch:     { name: 'DOCH',                ig: '', photo: 'assets/djs/doch.jpg' },
+  yekiza:   { name: 'YEKIZA',              ig: 'https://www.instagram.com/yekiza.ofc/', photo: 'assets/djs/yekiza.jpg' },
+  jubaa:    { name: 'JUBAA',               ig: '', photo: 'assets/djs/jubaa.jpg' },
+  gyanni:   { name: 'GYANNI',              ig: '', photo: 'assets/djs/gyanni.jpg' },
+  fabian:   { name: 'FABIAN VANBRUNSWICK', ig: '', photo: '' },
+  noma:     { name: 'NOMA(DE)',            ig: '', photo: '', duo: true },
 };
 
 // Beispiel für eine angekündigte Session:
@@ -22,16 +31,20 @@ const DJS = {
 // };
 const NEXT_SESSION = null;
 
+// Line-up: jedes Paar ['dj1', 'dj2'] = FACE2FACE. Ein einzelner Eintrag ['dj'] = Duo, das gegeneinander spielt.
 const SESSIONS = [
-  { id: '003', name: 'Session 003', date: '2026-11-21', venue: '749 Studio', lineup: [], sets: [], photos: [], videos: [] },
-  { id: 'secret', name: 'Secret Session', date: '2026-11-14', venue: null, secret: true, lineup: [], sets: [], photos: [], videos: [] },
-  { id: '002', name: 'Session 002', date: '2026-09-05', venue: 'Transit Rooftop', lineup: [], sets: [], photos: [], videos: [] },
+  { id: '003', name: 'Session 003', date: '2026-11-21', venue: '749 Studio',
+    lineup: [['noma'], ['gyanni', 'fabian']], sets: [], photos: [], videos: [] },
+  { id: 'secret', name: 'Secret Session', date: '2026-11-14', venue: null, secret: true,
+    lineup: [], sets: [], photos: [], videos: [] },
+  { id: '002', name: 'Session 002', date: '2026-09-05', venue: 'Transit Rooftop',
+    lineup: [['voyage', 'langella'], ['doch', 'soeren'], ['yekiza', 'jubaa']], sets: [], photos: [], videos: [] },
   {
     id: '001', name: 'Session 001', date: '2026-07-24', venue: 'Transit Rooftop',
-    lineup: [['langella', 'soeren'], ['hiasi', 'louisgi']],
+    lineup: [['nell', 'riss'], ['langella', 'soeren'], ['hiasi', 'louisg']],
     sets: [
       { yt: 'z5qOrVJyJCA', title: 'LANGELLA vs. sœren', thumb: 'assets/img/yt-z5qOrVJyJCA.jpg' },
-      { yt: '4zYheXYQF0Q', title: 'HIASI vs. LOUIS GI', thumb: 'assets/img/yt-4zYheXYQF0Q.jpg' },
+      { yt: '4zYheXYQF0Q', title: 'HIASI vs. LOUIS G', thumb: 'assets/img/yt-4zYheXYQF0Q.jpg' },
     ],
     photos: [],
     videos: [],
@@ -55,14 +68,17 @@ const djCard = (key) => {
       ${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(d.name)}" loading="lazy">` : ''}
       ${d.ig ? `<a class="dj__ig" href="${esc(d.ig)}" target="_blank" rel="noopener">Instagram ↗</a>` : ''}
     </span>`;
-  return `<button type="button" class="dj" aria-label="${esc(d.name)}">
+  const flip = !!(d.photo || d.ig);
+  return `<button type="button" class="dj${flip ? '' : ' dj--static'}" aria-label="${esc(d.name)}">
       <span class="dj__inner">
-        <span class="dj__front"><span class="dj__name">${esc(d.name)}</span><span class="dj__hint">${esc(t('lineup.flip'))}</span></span>
-        ${back}
+        <span class="dj__front"><span class="dj__name">${esc(d.name)}</span>${flip ? `<span class="dj__hint">${esc(t('lineup.flip'))}</span>` : ''}</span>
+        ${flip ? back : ''}
       </span>
     </button>`;
 };
-const vsRow = (pair) => `<div class="vs">${djCard(pair[0])}<span class="vs__mark" aria-label="versus">VS</span>${djCard(pair[1])}</div>`;
+const vsRow = (pair) => pair.length === 1
+  ? `<div class="vs vs--duo">${djCard(pair[0])}<span class="vs__duo">${esc(t('lineup.duo'))}</span></div>`
+  : `<div class="vs">${djCard(pair[0])}<span class="vs__mark" aria-label="versus">VS</span>${djCard(pair[1])}</div>`;
 
 // Nächste Session (falls angekündigt) in die Event-Karte schreiben
 function renderNext() {
@@ -135,14 +151,18 @@ function openSession(id) {
   document.body.style.overflow = 'hidden';
 }
 if (sheet) {
-  sheet.addEventListener('close', () => { openId = null; document.body.style.overflow = ''; sheet.querySelector('.sheet__body').innerHTML = ''; });
+  sheet.addEventListener('close', () => {
+    if (sheet.open) return; // wurde direkt wieder geöffnet
+    openId = null; document.body.style.overflow = '';
+    sheet.querySelector('.sheet__body').innerHTML = '';
+  });
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
   sheet.querySelector('.sheet__close').addEventListener('click', () => sheet.close());
 }
 
 function bindDjCards(root) {
   root.querySelectorAll('.dj').forEach(c => c.addEventListener('click', e => {
-    if (e.target.closest('.dj__ig')) return;
+    if (e.target.closest('.dj__ig') || c.classList.contains('dj--static')) return;
     c.classList.toggle('is-flipped');
   }));
 }
