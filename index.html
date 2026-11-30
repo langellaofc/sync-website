@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sync. – FACE2FACE</title>
+  <meta name="description" content="sync. – an event series where two DJs go face to face. FACE2FACE sets, events, tickets and guest list.">
+  <meta name="theme-color" content="#FF7ACD">
+  <meta property="og:title" content="sync. – FACE2FACE">
+  <meta property="og:description" content="Two DJs. One booth. Face to face.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sync-session.com/assets/og-image.jpg">
+  <meta property="og:url" content="https://sync-session.com/">
+  <link rel="canonical" href="https://sync-session.com/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-i18n-attr="aria-label:nav.home" aria-label="sync. home"><img src="assets/logo-white-sm.png" alt="sync."></a>
+    <nav class="nav__links">
+      <a href="#events" data-i18n="nav.events">Events</a>
+      <a href="#sets" data-i18n="nav.sets">Sets</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#contact" class="btn btn--small" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <button class="nav__toggle" data-i18n-attr="aria-label:nav.menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <h1 class="sr-only">sync. – FACE2FACE DJ sessions in Munich</h1>
+    <div class="hero__inner">
+      <div class="hero__logo" data-tilt>
+        <video class="hero__video" src="assets/logo-pink.mp4" poster="assets/logo-pink-poster.jpg" autoplay muted loop playsinline data-i18n-attr="aria-label:hero.logo" aria-label="sync. FACE2FACE – animated logo"></video>
+      </div>
+      <p class="hero__tag" data-split data-i18n="hero.tag">Two DJs. One booth. Face to face.</p>
+      <div class="hero__cta">
+        <a href="#events" class="btn btn--dark" data-i18n="hero.next">Sessions</a>
+        <a href="#sets" class="btn btn--ghost" data-i18n="hero.sets">Watch sets</a>
+      </div>
+    </div>
+    <a href="#events" class="hero__scroll" data-i18n-attr="aria-label:hero.scroll" aria-label="Scroll down">↓</a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>FACE2FACE</span><i>✦</i><span>sync.</span><i>✦</i><span data-i18n="marquee.booth">Two DJs · One Booth</span><i>✦</i><span>München</span><i>✦</i>
+      <span>FACE2FACE</span><i>✦</i><span>sync.</span><i>✦</i><span data-i18n="marquee.booth">Two DJs · One Booth</span><i>✦</i><span>München</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <section class="section" id="events">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Sessions</p>
+      <h2 class="h2" data-reveal data-i18n="events.title">Next session</h2>
+
+      <article class="event" data-reveal>
+        <div class="event__media"><img data-parallax src="assets/img/hero.jpg" data-i18n-attr="alt:events.imgAlt" alt="sync. session – crowd in front of the glowing logo"></div>
+        <div class="event__body">
+          <span class="event__no" data-i18n="events.badge">Stay tuned</span>
+          <h3 class="event__title" data-i18n="events.none">No session announced yet</h3>
+          <p class="event__text" data-i18n="events.noneText">The next date drops on Instagram and TikTok first. Follow us so you're the first to know – and the first on the list.</p>
+          <div class="event__actions">
+            <a href="https://www.instagram.com/sync.session/" target="_blank" rel="noopener" class="btn">Instagram</a>
+            <a href="https://www.tiktok.com/@sync.session" target="_blank" rel="noopener" class="btn btn--ghost">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <h3 class="h3" data-reveal data-i18n="events.past">Past sessions</h3>
+      <ol class="timeline" id="timeline" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- SETS -->
+  <section class="section section--alt" id="sets">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Watch &amp; listen</p>
+      <h2 class="h2" data-reveal>FACE2FACE Sets</h2>
+      <div class="sets">
+        <button class="set" data-reveal data-yt="z5qOrVJyJCA">
+          <span class="set__thumb"><img src="assets/img/yt-z5qOrVJyJCA.jpg" alt=""><span class="set__play">▶</span></span>
+          <span class="set__title">LANGELLA <em>vs.</em> sœren</span>
+        </button>
+        <button class="set" data-reveal data-yt="4zYheXYQF0Q">
+          <span class="set__thumb"><img src="assets/img/yt-4zYheXYQF0Q.jpg" alt=""><span class="set__play">▶</span></span>
+          <span class="set__title">HIASI <em>vs.</em> LOUIS GI</span>
+        </button>
+      </div>
+      <p class="hint"><span data-i18n="sets.hint">YouTube only loads once you press play.</span> <a href="https://www.youtube.com/@sync.session" target="_blank" rel="noopener" data-i18n="sets.all">All sets on YouTube →</a></p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow" data-reveal>About us</p>
+        <h2 class="h2" data-reveal data-i18n="about.title">What is sync.?</h2>
+        <p class="lead" data-reveal data-i18n="about.lead">sync. is more than just another night out. It's a concept Munich hasn't seen before: two DJs, one booth, face to face.</p>
+        <p data-reveal data-i18n="about.p1">In our FACE2FACE setup the DJs play directly opposite each other – no hiding behind the decks, just pure back-and-forth. Every transition is a reaction, every track an answer. That's what creates the energy you can only feel at sync.</p>
+        <p data-reveal data-i18n="about.p2">Musically we stay underground – with something for everyone. From deep and groovy to raw and driving, our sound brings different crowds onto one dancefloor.</p>
+        <p data-reveal data-i18n="about.p3">Behind sync. is a tight-knit, well-connected community of artists, creatives and people who simply love good music. Come once and you're part of it.</p>
+      </div>
+      <div class="people">
+        <a class="person" data-reveal href="https://www.instagram.com/soerenoffiziell" target="_blank" rel="noopener">
+          <span class="person__name">sœren</span><span class="person__role">Co-Founder</span>
+        </a>
+        <a class="person" data-reveal href="https://www.instagram.com/langella.wav" target="_blank" rel="noopener">
+          <span class="person__name">LANGELLA</span><span class="person__role">Co-Founder</span>
+        </a>
+        <a class="person" data-reveal href="https://www.instagram.com/house.ig" target="_blank" rel="noopener">
+          <span class="person__name"><img class="person__logo" src="assets/housig-white.png" alt="[hous:ig]"></span><span class="person__role" data-i18n="about.housig">Label &amp; company behind sync.</span>
+        </a>
+        <a class="person" data-reveal href="https://drop.management/" target="_blank" rel="noopener">
+          <span class="person__name">DROP Management</span><span class="person__role">Artist agency</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vband" aria-label="sync. – Impressions">
+    <video class="vband__video" data-src="assets/bg-loop.mp4" poster="assets/bg-loop-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="vband__shade"></div>
+    <div class="vband__text" aria-hidden="true"><span data-drift>FACE2FACE · FACE2FACE · FACE2FACE · </span></div>
+    <p class="vband__claim" data-i18n="vband.claim">Feel the energy.</p>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section section--alt" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Impressions</p>
+      <h2 class="h2" data-reveal data-i18n="gallery.title">Gallery</h2>
+      <div class="gallery">
+        <img data-reveal src="assets/img/g1.jpg" data-i18n-attr="alt:gallery.a1" alt="Crowd at the DJ booth" loading="lazy">
+        <img data-reveal src="assets/img/g2.jpg" data-i18n-attr="alt:gallery.a2" alt="DJ set from behind with the crowd" loading="lazy">
+        <img data-reveal src="assets/img/g4.jpg" data-i18n-attr="alt:gallery.a3" alt="Two DJs face to face" loading="lazy">
+        <img data-reveal src="assets/img/g3.jpg" data-i18n-attr="alt:gallery.a4" alt="Guests partying" loading="lazy">
+        <img data-reveal src="assets/img/g5.jpg" data-i18n-attr="alt:gallery.a5" alt="DJ with the crowd" loading="lazy">
+        <img data-reveal src="assets/img/g6.jpg" data-i18n-attr="alt:gallery.a6" alt="Guest in front of the glowing sync. logo" loading="lazy">
+        <img data-reveal src="assets/img/g7.jpg" data-i18n-attr="alt:gallery.a7" alt="DJ in a football jersey at the booth" loading="lazy">
+        <img data-reveal src="assets/img/g8.jpg" data-i18n-attr="alt:gallery.a8" alt="Guest dancing" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFY -->
+  <section class="section notify" id="notify">
+    <div class="wrap notify__inner">
+      <p class="eyebrow" data-reveal>Never miss a session</p>
+      <h2 class="h2" data-reveal data-i18n="notify.title">Be the first to know</h2>
+      <p class="lead" data-reveal data-i18n="notify.lead">Dates, line-ups and secret sessions are announced first in our channels. Join and turn on notifications.</p>
+      <div class="notify__grid">
+        <a class="notify__card notify__card--wa" id="wa-link" href="#" target="_blank" rel="noopener" data-reveal hidden>
+          <span class="notify__icon" aria-hidden="true">●</span>
+          <span class="notify__name">WhatsApp</span>
+          <span class="notify__desc" data-i18n="notify.wa">Join our channel</span>
+        </a>
+        <a class="notify__card" href="https://www.instagram.com/sync.session/" target="_blank" rel="noopener" data-reveal>
+          <span class="notify__icon" aria-hidden="true">◎</span>
+          <span class="notify__name">Instagram</span>
+          <span class="notify__desc" data-i18n="notify.ig">Follow &amp; turn on notifications</span>
+        </a>
+        <a class="notify__card" href="https://www.tiktok.com/@sync.session" target="_blank" rel="noopener" data-reveal>
+          <span class="notify__icon" aria-hidden="true">♪</span>
+          <span class="notify__name">TikTok</span>
+          <span class="notify__desc" data-i18n="notify.tt">Clips from every session</span>
+        </a>
+        <a class="notify__card" href="https://www.youtube.com/@sync.session" target="_blank" rel="noopener" data-reveal>
+          <span class="notify__icon" aria-hidden="true">▶</span>
+          <span class="notify__name">YouTube</span>
+          <span class="notify__desc" data-i18n="notify.yt">Full FACE2FACE sets</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow" data-reveal>Get in touch</p>
+        <h2 class="h2" data-reveal data-i18n="contact.title">Contact</h2>
+        <p class="lead" data-reveal data-i18n="contact.lead">Booking, collabs, questions or just want to say hi? Write us – via Instagram DM or email, whatever suits you.</p>
+        <div class="contact__direct" data-reveal>
+          <a href="https://www.instagram.com/sync.session/" target="_blank" rel="noopener">@sync.session</a>
+          <a href="mailto:sync.session.ofc@gmail.com">sync.session.ofc@gmail.com</a>
+        </div>
+      </div>
+      <form class="form" id="contact-form" data-reveal novalidate>
+        <label class="field"><span data-i18n="contact.name">Name</span>
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label class="field"><span data-i18n="contact.topic">Topic</span>
+          <select name="topic">
+            <option value="booking" data-i18n="contact.t1">Booking</option>
+            <option value="collab" data-i18n="contact.t2">Collab / partnership</option>
+            <option value="event" data-i18n="contact.t3">Question about a session</option>
+            <option value="other" data-i18n="contact.t4">Something else</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="contact.message">Message</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <p class="form__error" id="form-error" hidden data-i18n="contact.error">Please fill in your name and a message.</p>
+        <div class="form__send">
+          <button type="submit" class="btn" data-via="mail" data-i18n="contact.viaMail">Send via email</button>
+          <button type="submit" class="btn btn--ghost" data-via="ig" data-i18n="contact.viaIg">Send via Instagram DM</button>
+        </div>
+        <p class="form__hint" data-i18n="contact.hint">Email opens your mail app with the message ready to send. Instagram copies your message and opens our DMs – just paste it.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <video class="footer__logo" src="assets/logo-pink.mp4" poster="assets/logo-pink-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="footer__links">
+        <a href="https://www.instagram.com/sync.session/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@sync.session" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@sync.session" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:sync.session.ofc@gmail.com" data-i18n="footer.contact">Email</a>
+      </div>
+      <a class="powered" href="https://www.instagram.com/house.ig" target="_blank" rel="noopener">
+        <span data-i18n="footer.powered">powered by</span>
+        <img src="assets/housig-black.png" alt="[hous:ig]">
+      </a>
+      <div class="footer__legal">
+        <a href="impressum.html" data-i18n="footer.imprint">Imprint</a>
+        <a href="datenschutz.html" data-i18n="footer.privacy">Privacy</a>
+        <span>© <span id="year">2026</span> sync.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <dialog class="sheet" id="session-sheet" aria-label="Session">
+    <button type="button" class="sheet__close" data-i18n-attr="aria-label:lightbox.close" aria-label="Close">×</button>
+    <div class="sheet__body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button class="lightbox__close" data-i18n-attr="aria-label:lightbox.close" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" data-i18n-attr="aria-label:lightbox.prev" aria-label="Previous photo">‹</button>
+    <img alt="">
+    <button class="lightbox__nav lightbox__next" data-i18n-attr="aria-label:lightbox.next" aria-label="Next photo">›</button>
+    <span class="lightbox__count" aria-hidden="true"></span>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+  <script src="sessions.js"></script>
+</body>
+</html>
