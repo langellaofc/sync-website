@@ -20,10 +20,10 @@ const DJS = {
   yekiza:   { name: 'YEKIZA',              ig: 'https://www.instagram.com/yekiza.ofc/', photo: 'assets/djs/yekiza.jpg' },
   jubaa:    { name: 'JUBAA',               ig: '', photo: 'assets/djs/jubaa.jpg' },
   gyanni:   { name: 'GYANNI',              ig: '', photo: 'assets/djs/gyanni.jpg' },
-  fabian:   { name: 'FABIAN VANBRUNSWICK', ig: '', photo: '' },
+  fabian:   { name: 'FABIAN VANBRUNSWICK', ig: '', photo: 'assets/djs/fabian.jpg' },
   naughtilus: { name: 'NAUGHTILUS',        ig: '', photo: '' },
-  egmn:     { name: 'EGMN',                ig: '', photo: '' },
-  noma:     { name: 'NOMA(DE)',            ig: '', photo: '', duo: true },
+  egmn:     { name: 'EGMN',                ig: '', photo: 'assets/djs/egmn.jpg' },
+  noma:     { name: 'NOMA(DE)',            ig: '', photo: 'assets/djs/noma.jpg', duo: true },
 };
 
 // Beispiel für eine angekündigte Session:
