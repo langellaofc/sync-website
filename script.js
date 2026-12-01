@@ -30,31 +30,47 @@ document.querySelectorAll('.set[data-yt]').forEach(btn => {
   });
 });
 
-// Galerie-Lightbox: Pfeile, Tastatur, Wischen
+// Lightbox: Galerie und Session-Fotos, Pfeile, Tastatur, Wischen
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
 const lbCount = lb.querySelector('.lightbox__count');
-const pics = [...document.querySelectorAll('.gallery img')];
+let pics = [];   // [{ src, alt, el }]
 let cur = 0;
 const show = (i) => {
   cur = (i + pics.length) % pics.length;
-  lbImg.src = pics[cur].src; lbImg.alt = pics[cur].alt;
+  lbImg.src = pics[cur].src; lbImg.alt = pics[cur].alt || '';
   lbCount.textContent = `${cur + 1} / ${pics.length}`;
+  const nx = pics[(cur + 1) % pics.length]; if (nx) { const im = new Image(); im.src = nx.src; } // nächstes vorladen
 };
-const openLb = (i) => { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lightbox__close').focus(); };
-const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; pics[cur].focus?.(); };
-pics.forEach((img, i) => {
+window.openLightbox = (list, i) => {
+  pics = list;
+  const sheetEl = document.getElementById('session-sheet');
+  (sheetEl && sheetEl.open ? sheetEl : document.body).appendChild(lb); // im offenen Session-Fenster anzeigen
+  show(i); lb.hidden = false; document.body.style.overflow = 'hidden';
+  lb.querySelector('.lightbox__close').focus();
+};
+window.closeLightbox = () => {
+  if (lb.hidden) return false;
+  lb.hidden = true;
+  const sheetEl = document.getElementById('session-sheet');
+  if (!(sheetEl && sheetEl.open)) document.body.style.overflow = '';
+  pics[cur] && pics[cur].el && pics[cur].el.focus && pics[cur].el.focus();
+  return true;
+};
+const galleryPics = [...document.querySelectorAll('.gallery img')];
+const galleryList = () => galleryPics.map(p => ({ src: p.dataset.full || p.src, alt: p.alt, el: p }));
+galleryPics.forEach((img, i) => {
   img.tabIndex = 0;
-  img.addEventListener('click', () => openLb(i));
-  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); } });
+  img.addEventListener('click', () => openLightbox(galleryList(), i));
+  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(galleryList(), i); } });
 });
 lb.querySelector('.lightbox__prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
 lb.querySelector('.lightbox__next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
-lb.querySelector('.lightbox__close').addEventListener('click', closeLb);
-lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+lb.querySelector('.lightbox__close').addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
+lb.addEventListener('click', e => { if (e.target === lb) { e.stopPropagation(); closeLightbox(); } });
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
-  if (e.key === 'Escape') closeLb();
+  if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
   if (e.key === 'ArrowLeft') show(cur - 1);
   if (e.key === 'ArrowRight') show(cur + 1);
 });
@@ -178,7 +194,7 @@ if (form) {
 // es trotzdem blockiert. Dann starten wir die Videos bei der ersten
 // Berührung / beim ersten Scrollen (kein Play-Button nötig).
 // ---------------------------------------------------------------
-const autoVideos = [...document.querySelectorAll('video[autoplay], .vband__video')];
+const autoVideos = [...document.querySelectorAll('video[autoplay], video[data-src]')];
 const prep = (v) => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.controls = false; };
 const tryPlay = (v) => {
   prep(v);

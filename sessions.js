@@ -33,14 +33,18 @@ const DJS = {
 // };
 const NEXT_SESSION = null;
 
+// Medien-Helfer: clipSet('003', 5) -> v1…v5.mp4 mit Standbild, photoSet('003', 18) -> p01…p18.jpg (+ Vorschau -t.jpg)
+const clipSet = (id, n) => Array.from({ length: n }, (_, i) => ({ src: `assets/sessions/${id}/v${i + 1}.mp4`, poster: `assets/sessions/${id}/v${i + 1}.jpg` }));
+const photoSet = (id, n) => Array.from({ length: n }, (_, i) => `assets/sessions/${id}/p${String(i + 1).padStart(2, '0')}.jpg`);
+
 // Line-up: jedes Paar ['dj1', 'dj2'] = FACE2FACE. Ein einzelner Eintrag ['dj'] = Duo, das gegeneinander spielt.
 const SESSIONS = [
   { id: '003', name: 'Session 003', date: '2026-11-21', venue: '749 Studio',
-    lineup: [['noma'], ['gyanni', 'fabian']], sets: [], photos: [], videos: [] },
+    lineup: [['noma'], ['gyanni', 'fabian']], sets: [], photos: photoSet('003', 18), videos: clipSet('003', 5), preview: 'assets/reel/s3-noma' },
   { id: 'secret', name: 'Secret Session', date: '2026-11-14', venue: null, secret: true,
-    lineup: [['naughtilus', 'doch'], ['langella', 'egmn'], ['soeren', 'hiasi']], sets: [], photos: [], videos: [] },
+    lineup: [['naughtilus', 'doch'], ['langella', 'egmn'], ['soeren', 'hiasi']], sets: [], photos: [], videos: clipSet('secret', 3), preview: 'assets/reel/sec-soeren' },
   { id: '002', name: 'Session 002', date: '2026-09-05', venue: 'Transit Rooftop',
-    lineup: [['voyage', 'langella'], ['doch', 'soeren'], ['yekiza', 'jubaa']], sets: [], photos: [], videos: [] },
+    lineup: [['voyage', 'langella'], ['doch', 'soeren'], ['yekiza', 'jubaa']], sets: [], photos: photoSet('002', 11), videos: clipSet('002', 3), preview: 'assets/reel/s2-yekiza-jubaa' },
   {
     id: '001', name: 'Session 001', date: '2026-07-24', venue: 'Transit Rooftop',
     lineup: [['nell', 'riss'], ['langella', 'soeren'], ['hiasi', 'louisg']],
@@ -49,7 +53,8 @@ const SESSIONS = [
       { yt: '4zYheXYQF0Q', title: 'HIASI vs. LOUIS G', thumb: 'assets/img/yt-4zYheXYQF0Q.jpg' },
     ],
     photos: [],
-    videos: [],
+    videos: clipSet('001', 5),
+    preview: 'assets/reel/s1-hiasi-louisg',
   },
 ];
 
@@ -111,10 +116,12 @@ function renderTimeline() {
         <span class="timeline__date">${esc(fmtDate(s.date))}</span>
         <span class="timeline__name">${esc(s.name)}</span>
         <span class="timeline__place">${esc(s.venue || t('events.secret'))}</span>
+        <span class="timeline__meta">${[s.videos.length ? `${s.videos.length} ${esc(t('meta.clips'))}` : '', s.photos.length ? `${s.photos.length} ${esc(t('meta.photos'))}` : ''].filter(Boolean).join(' · ')}</span>
         <span class="timeline__go" aria-hidden="true">→</span>
       </button>
     </li>`).join('');
   ol.querySelectorAll('[data-session]').forEach(b => b.addEventListener('click', () => openSession(b.dataset.session)));
+  bindPreview(ol);
 }
 
 // Detailansicht einer Session
@@ -135,20 +142,27 @@ function openSession(id) {
       </button>`).join('') + `</div>`);
   }
   if ((s.videos || []).length) {
-    parts.push(`<h4 class="sheet__h">Videos</h4><div class="sheet__videos">` +
-      s.videos.map(v => `<video src="${esc(v)}" controls muted playsinline preload="metadata"></video>`).join('') + `</div>`);
+    parts.push(`<h4 class="sheet__h">${esc(t('sheet.clips'))}</h4><div class="sheet__videos">` +
+      s.videos.map(v => `<button type="button" class="clip" data-src="${esc(v.src)}" aria-label="Play clip">
+        <img src="${esc(v.poster)}" alt="" loading="lazy"><span class="set__play">▶</span></button>`).join('') + `</div>`);
   }
   if (s.photos.length) {
     parts.push(`<h4 class="sheet__h">${esc(t('sheet.photos'))}</h4><div class="sheet__photos">` +
-      s.photos.map(p => `<img src="${esc(p)}" alt="${esc(s.name)}" loading="lazy">`).join('') + `</div>`);
+      s.photos.map((p, i) => `<button type="button" class="photo" data-i="${i}"><img src="${esc(p.replace(/\.jpg$/, '-t.jpg'))}" alt="${esc(s.name)}" loading="lazy"></button>`).join('') + `</div>`);
   }
   sheet.querySelector('.sheet__body').innerHTML = `
+    ${s.preview ? `<div class="sheet__cover"><video src="${esc(s.preview)}.mp4" poster="${esc(s.preview)}.jpg" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video></div>` : ''}
     <p class="eyebrow">${esc(fmtDate(s.date))}</p>
     <h3 class="sheet__title ${s.secret ? 'is-secret' : ''}">${esc(s.name)}</h3>
     <p class="sheet__venue">${esc(s.venue || t('events.secret'))}</p>
     ${parts.join('')}`;
   bindDjCards(sheet);
   bindSets(sheet);
+  bindClips(sheet);
+  sheet.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
+    const list = s.photos.map((src, i) => ({ src, alt: s.name, el: sheet.querySelectorAll('.photo')[i] }));
+    openLightbox(list, +b.dataset.i);
+  }));
   if (!sheet.open) sheet.showModal();
   document.body.style.overflow = 'hidden';
 }
@@ -156,9 +170,11 @@ if (sheet) {
   sheet.addEventListener('close', () => {
     if (sheet.open) return; // wurde direkt wieder geöffnet
     openId = null; document.body.style.overflow = '';
+    const lbEl = document.getElementById('lightbox'); if (lbEl && lbEl.parentElement === sheet) { lbEl.hidden = true; document.body.appendChild(lbEl); }
     sheet.querySelector('.sheet__body').innerHTML = '';
   });
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('cancel', e => { if (window.closeLightbox && closeLightbox()) e.preventDefault(); });
   sheet.querySelector('.sheet__close').addEventListener('click', () => sheet.close());
 }
 
@@ -168,6 +184,40 @@ function bindDjCards(root) {
     c.classList.toggle('is-flipped');
   }));
 }
+// Clip im Archiv: Standbild -> Video mit Ton (nur eins gleichzeitig)
+function bindClips(root) {
+  root.querySelectorAll('.clip').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.querySelector('video')) return;
+    root.querySelectorAll('.clip video').forEach(v => v.pause());
+    const v = document.createElement('video');
+    v.src = btn.dataset.src; v.controls = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', '');
+    v.poster = btn.querySelector('img').src;
+    btn.replaceChildren(v); btn.classList.add('is-playing');
+    v.play().catch(() => {});
+    v.addEventListener('play', () => root.querySelectorAll('.clip video').forEach(o => { if (o !== v) o.pause(); }));
+  }));
+}
+
+// Desktop: beim Überfahren einer Session schwebt eine Video-Vorschau neben dem Mauszeiger
+const tlp = document.querySelector('.tl-preview');
+const tlpV = tlp && tlp.querySelector('video');
+function bindPreview(root) {
+  if (!tlp || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  root.querySelectorAll('[data-session]').forEach(b => {
+    const s = SESSIONS.find(x => x.id === b.dataset.session);
+    if (!s || !s.preview) return;
+    b.addEventListener('pointerenter', () => {
+      if (!tlpV.src.endsWith(s.preview + '.mp4')) { tlpV.poster = s.preview + '.jpg'; tlpV.src = s.preview + '.mp4'; }
+      tlpV.muted = true; tlpV.play().catch(() => {}); tlp.classList.add('on');
+    });
+    b.addEventListener('pointermove', e => { tlp.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`; });
+    b.addEventListener('pointerleave', () => { tlp.classList.remove('on'); tlpV.pause(); });
+  });
+}
+
+// Reel im Hero: Klick öffnet die passende Session
+document.querySelectorAll('.reel__card').forEach(c => c.addEventListener('click', () => openSession(c.dataset.session)));
+
 function bindSets(root) {
   root.querySelectorAll('.set[data-yt]').forEach(btn => btn.addEventListener('click', () => {
     const thumb = btn.querySelector('.set__thumb');
